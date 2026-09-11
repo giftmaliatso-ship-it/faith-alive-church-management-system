@@ -1,0 +1,349 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}
+Attendance
+{% endblock %}
+
+{% block content %}
+
+<div class="attendance-page">
+
+```
+<!-- Page Header -->
+
+<div class="page-header">
+
+    <div>
+
+        <h1>
+            Attendance Records
+        </h1>
+
+        <p>
+            Record and monitor church member attendance.
+        </p>
+
+    </div>
+
+
+    <a
+        class="btn btn-primary"
+        href="/attendance/add"
+    >
+        + Record Attendance
+    </a>
+
+</div>
+
+
+<!-- Attendance Statistics -->
+<!-- Attendance Filters -->
+
+<div class="attendance-filter-card">
+
+    <form
+        method="GET"
+        action="{{ url_for('main.attendance') }}"
+        class="attendance-filter-form"
+    >
+
+        <div class="attendance-filter-group">
+
+            <label>Service / Occasion</label>
+
+            <select name="occasion">
+
+                <option value="">
+                    All Occasions
+                </option>
+
+                <option
+                    value="Sunday Service"
+                    {% if occasion == "Sunday Service" %}
+                        selected
+                    {% endif %}
+                >
+                    Sunday Service
+                </option>
+
+                <option
+                    value="Tuesday Deliverance Service"
+                    {% if occasion == "Tuesday Deliverance Service" %}
+                        selected
+                    {% endif %}
+                >
+                    Tuesday Deliverance Service
+                </option>
+
+                <option
+                    value="Bible Study"
+                    {% if occasion == "Bible Study" %}
+                        selected
+                    {% endif %}
+                >
+                    Bible Study
+                </option>
+
+                <option
+                    value="Youth Service"
+                    {% if occasion == "Youth Service" %}
+                        selected
+                    {% endif %}
+                >
+                    Youth Service
+                </option>
+
+                <option
+                    value="Prayer Meeting"
+                    {% if occasion == "Prayer Meeting" %}
+                        selected
+                    {% endif %}
+                >
+                    Prayer Meeting
+                </option>
+
+                <option
+                    value="Kesha"
+                    {% if occasion == "Kesha" %}
+                        selected
+                    {% endif %}
+                >
+                    Kesha / Overnight Service
+                </option>
+
+                <option
+                    value="Special Event"
+                    {% if occasion == "Special Event" %}
+                        selected
+                    {% endif %}
+                >
+                    Special Event
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <div class="attendance-filter-group">
+
+            <label>Attendance Date</label>
+
+            <input
+                type="date"
+                name="date"
+                value="{{ attendance_date }}"
+            >
+
+        </div>
+
+
+        <button
+            type="submit"
+            class="btn btn-primary"
+        >
+            Apply Filter
+        </button>
+
+
+        <a
+            href="{{ url_for('main.attendance') }}"
+            class="btn btn-edit"
+        >
+            Clear
+        </a>
+
+        <a
+    href="{{ url_for('main.attendance_report', occasion=occasion, date=attendance_date) }}"
+    class="btn attendance-pdf-btn"
+>
+    📄 Generate PDF Report
+</a>
+
+    </form>
+
+</div>
+{% if occasion or attendance_date %}
+
+<div class="attendance-report-heading">
+
+    <h2>Attendance Report</h2>
+
+    <p>
+
+        {% if occasion %}
+            <strong>{{ occasion }}</strong>
+        {% else %}
+            <strong>All Occasions</strong>
+        {% endif %}
+
+        {% if attendance_date %}
+            — {{ attendance_date }}
+        {% endif %}
+
+    </p>
+
+</div>
+
+{% endif %}
+<div class="attendance-stats">
+
+    <div class="attendance-stat-card total-attendance">
+
+        <h2>
+            {{ total }}
+        </h2>
+
+        <p>
+            Total Records
+        </p>
+
+    </div>
+
+
+    <div class="attendance-stat-card present-attendance">
+
+        <h2>
+            {{ present }}
+        </h2>
+
+        <p>
+            Present
+        </p>
+
+    </div>
+
+
+    <div class="attendance-stat-card absent-attendance">
+
+        <h2>
+            {{ absent }}
+        </h2>
+
+        <p>
+            Absent
+        </p>
+
+    </div>
+
+
+    <div class="attendance-stat-card rate-attendance">
+
+        <h2>
+            {{ percentage }}%
+        </h2>
+
+        <p>
+            Attendance Rate
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- Attendance Table -->
+
+<div class="attendance-table-card">
+
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+
+                <tr>
+    <th>Member</th>
+    <th>Occasion</th>
+    <th>Date</th>
+    <th>Status</th>
+</tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for record in records %}
+
+                <tr>
+
+                    <td>
+                        <strong>
+                            {{ record.member.full_name }}
+                        </strong>
+                    </td>
+
+                    <td>
+    <span class="attendance-occasion-badge">
+        {{ record.occasion }}
+    </span>
+</td>
+
+
+                    <td>
+                        {{ record.date }}
+                    </td>
+
+
+                    <td>
+
+                        {% if record.status == "Present" %}
+
+                            <span class="attendance-badge present-badge">
+                                Present
+                            </span>
+
+                        {% elif record.status == "Absent" %}
+
+                            <span class="attendance-badge absent-badge">
+                                Absent
+                            </span>
+
+                        {% else %}
+
+                            <span class="attendance-badge default-attendance-badge">
+                                {{ record.status }}
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+
+                    <td
+                        colspan="4"
+                        class="empty-attendance"
+                    >
+
+                        <strong>
+                            No attendance records found.
+                        </strong>
+
+                        <p>
+                            Start recording attendance to see records here.
+                        </p>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+```
+
+</div>
+
+{% endblock %}

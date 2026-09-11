@@ -1,0 +1,108 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}
+Record Attendance
+{% endblock %}
+
+{% block content %}
+
+<div class="form-card">
+
+    <h2>Record Attendance</h2>
+
+    <p class="form-description">
+        Record a member's attendance for a specific church service or occasion.
+    </p>
+
+    <form method="POST">
+
+        <!-- Member -->
+
+        <label>Member</label>
+
+        <select name="member_id" required>
+
+            <option value="">
+                Select Member
+            </option>
+
+            {% for member in members %}
+
+            <option value="{{ member.id }}">
+                {{ member.full_name }}
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+
+        <!-- Occasion -->
+
+        <label>Service / Occasion</label>
+
+        <select name="occasion" required>
+
+            <option value="Sunday Service">
+                Sunday Service
+            </option>
+
+            <option value="Tuesday Deliverance Service">
+                Tuesday Deliverance Service
+            </option>
+
+            <option value="Bible Study">
+                Bible Study
+            </option>
+
+            <option value="Youth Service">
+                Youth Service
+            </option>
+
+            <option value="Prayer Meeting">
+                Prayer Meeting
+            </option>
+
+            <option value="Kesha">
+                Kesha / Overnight Service
+            </option>
+
+            <option value="Special Event">
+                Special Event
+            </option>
+
+        </select>
+
+
+        <!-- Status -->
+
+        <label>Status</label>
+
+        <select name="status" required>
+
+            <option value="Present">
+                Present
+            </option>
+
+            <option value="Absent">
+                Absent
+            </option>
+
+        </select>
+
+
+        <br><br>
+
+        <button type="submit" class="btn btn-primary">
+            Save Attendance
+        </button>
+
+        <a href="/attendance" class="btn btn-edit">
+            Cancel
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}

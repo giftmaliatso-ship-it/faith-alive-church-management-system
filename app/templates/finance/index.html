@@ -1,0 +1,463 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}
+Finance
+{% endblock %}
+
+{% block content %}
+
+<div class="finance-page">
+
+```
+<!-- Page Header -->
+
+<div class="page-header">
+
+    <div>
+
+        <h1>
+            Finance Management
+        </h1>
+
+        <p>
+            Monitor church income, expenses and financial records.
+        </p>
+
+    </div>
+
+
+    <a
+        class="btn btn-primary"
+        href="/finance/add"
+    >
+        + Add Finance Record
+    </a>
+
+</div>
+
+
+<!-- Finance Statistics -->
+
+<div class="finance-stats">
+
+    <div class="finance-stat-card income-card">
+
+        <h2>
+            KSh {{ "{:,.2f}".format(income) }}
+        </h2>
+
+        <p>
+            Total Income
+        </p>
+
+    </div>
+
+
+    <div class="finance-stat-card expense-card">
+
+        <h2>
+            KSh {{ "{:,.2f}".format(expenses) }}
+        </h2>
+
+        <p>
+            Total Expenses
+        </p>
+
+    </div>
+
+
+    <div class="finance-stat-card balance-card-finance">
+
+        <h2>
+            KSh {{ "{:,.2f}".format(balance) }}
+        </h2>
+
+        <p>
+            Current Balance
+        </p>
+
+    </div>
+
+
+    <div class="finance-stat-card records-card">
+
+        <h2>
+            {{ finance_summary.total_records }}
+        </h2>
+
+        <p>
+            Total Records
+        </p>
+
+    </div>
+
+
+    <div class="finance-stat-card income-records-card">
+
+        <h2>
+            {{ finance_summary.income_records }}
+        </h2>
+
+        <p>
+            Income Records
+        </p>
+
+    </div>
+
+
+    <div class="finance-stat-card expense-records-card">
+
+        <h2>
+            {{ finance_summary.expense_records }}
+        </h2>
+
+        <p>
+            Expense Records
+        </p>
+
+    </div>
+
+</div>
+<!-- Finance Filters -->
+
+<div class="finance-filter-card">
+
+    <form
+        method="GET"
+        action="{{ url_for('main.finance') }}"
+        class="finance-filter-form"
+    >
+
+        <div class="finance-filter-group">
+
+            <label>
+                Filter by Category
+            </label>
+
+            <select name="category">
+
+                <option value="">
+                    All Transactions
+                </option>
+
+                <option
+                    value="Income"
+                    {% if category == "Income" %}
+                        selected
+                    {% endif %}
+                >
+                    Income
+                </option>
+
+                <option
+                    value="Expense"
+                    {% if category == "Expense" %}
+                        selected
+                    {% endif %}
+                >
+                    Expenses
+                </option>
+
+            </select>
+
+        </div>
+
+        <div class="finance-filter-group">
+
+    <label>Start Date</label>
+
+    <input
+        type="date"
+        name="start_date"
+        value="{{ start_date }}"
+    >
+
+</div>
+
+
+<div class="finance-filter-group">
+
+    <label>End Date</label>
+
+    <input
+        type="date"
+        name="end_date"
+        value="{{ end_date }}"
+    >
+
+</div>
+
+
+        <button
+            type="submit"
+            class="btn btn-primary"
+        >
+            Apply Filter
+        </button>
+
+
+        <a
+            href="{{ url_for('main.finance') }}"
+            class="btn btn-edit"
+        >
+            Clear
+        </a>
+
+    </form>
+
+</div>
+<!-- Finance Analytics -->
+
+<div class="finance-analytics">
+
+    <div class="finance-analytics-header">
+
+        <h2>
+            Financial Overview
+        </h2>
+
+        <p>
+            Compare total church income and expenses.
+        </p>
+
+    </div>
+
+    <div class="finance-chart-container">
+
+        <canvas id="financeOverviewChart"></canvas>
+
+    </div>
+
+</div>
+
+
+<script>
+
+const financeOverviewChart =
+    document.getElementById("financeOverviewChart");
+
+new Chart(financeOverviewChart, {
+
+    type: "doughnut",
+
+    data: {
+
+        labels: [
+            "Income",
+            "Expenses"
+        ],
+
+        datasets: [{
+
+            data: [
+                {{ income }},
+                {{ expenses }}
+            ],
+
+            backgroundColor: [
+                "#1D5B97",
+                "#EE1200"
+            ],
+
+            borderColor: [
+                "#FFFFFF",
+                "#FFFFFF"
+            ],
+
+            borderWidth: 3
+
+        }]
+
+    },
+
+    options: {
+
+        responsive: true,
+
+        maintainAspectRatio: false,
+
+        plugins: {
+
+            legend: {
+
+                position: "bottom"
+
+            }
+
+        }
+
+    }
+
+});
+
+</script>
+<!-- Finance Records -->
+
+<div class="finance-table-card">
+
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Category</th>
+                    <th>Description</th>
+                    <th>Amount</th>
+                    <th>Date</th>
+                    <th>Member</th>
+                    <th>Actions</th>
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for record in records %}
+
+                <tr>
+
+                    <!-- Category -->
+
+                    <td>
+
+                        {% if record.category == "Income" %}
+
+                            <span class="finance-category income-category">
+                                Income
+                            </span>
+
+                        {% else %}
+
+                            <span class="finance-category expense-category">
+                                Expense
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <!-- Description -->
+
+                    <td>
+                        {{ record.description or "-" }}
+                    </td>
+
+
+                    <!-- Amount -->
+
+                    <td>
+
+                        {% if record.category == "Income" %}
+
+                            <span class="finance-income">
+                                +KSh {{ "{:,.2f}".format(record.amount) }}
+                            </span>
+
+                        {% else %}
+
+                            <span class="finance-expense">
+                                -KSh {{ "{:,.2f}".format(record.amount) }}
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <!-- Date -->
+
+                    <td>
+                        {{ record.date }}
+                    </td>
+
+
+                    <!-- Member -->
+
+                    <td>
+
+                        {% if record.member %}
+
+                            <a
+                                class="finance-member-link"
+                                href="{{ url_for(
+                                    'main.member_profile',
+                                    id=record.member.id
+                                ) }}"
+                            >
+                                {{ record.member.full_name }}
+                            </a>
+
+                        {% else %}
+
+                            <span class="general-fund">
+                                Church General Fund
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <!-- Actions -->
+
+                    <td>
+
+                        <a
+                            class="btn btn-edit"
+                            href="/finance/edit/{{ record.id }}"
+                        >
+                            Edit
+                        </a>
+
+
+                        <a
+                            class="btn btn-delete"
+                            href="/finance/delete/{{ record.id }}"
+                            onclick="return confirm('Delete this record?')"
+                        >
+                            Delete
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+
+                    <td
+                        colspan="6"
+                        class="empty-finance"
+                    >
+
+                        <strong>
+                            No financial records found.
+                        </strong>
+
+                        <p>
+                            Add your first income or expense record.
+                        </p>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+```
+
+</div>
+
+{% endblock %}

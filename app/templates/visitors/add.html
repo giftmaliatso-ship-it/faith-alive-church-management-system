@@ -1,0 +1,202 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}
+Add Visitor
+{% endblock %}
+
+{% block content %}
+
+<div class="form-card visitor-form-card">
+
+```
+<div class="visitor-form-header">
+
+    <h1>
+        Add New Visitor
+    </h1>
+
+    <p>
+        Register a new visitor to Faith Alive Church.
+    </p>
+
+</div>
+
+
+<form method="POST">
+
+    <div class="visitor-form-grid">
+
+        <!-- Full Name -->
+
+        <div class="visitor-form-group">
+
+            <label>
+                Full Name *
+            </label>
+
+            <input
+                type="text"
+                name="full_name"
+                placeholder="Enter visitor's full name"
+                required
+            >
+
+        </div>
+
+
+        <!-- Phone -->
+
+        <div class="visitor-form-group">
+
+            <label>
+                Phone Number
+            </label>
+
+            <input
+                type="text"
+                name="phone"
+                placeholder="e.g. 0712345678"
+            >
+
+        </div>
+
+
+        <!-- Email -->
+
+        <div class="visitor-form-group">
+
+            <label>
+                Email Address
+            </label>
+
+            <input
+                type="email"
+                name="email"
+                placeholder="visitor@example.com"
+            >
+
+        </div>
+
+
+        <!-- Address -->
+
+        <div class="visitor-form-group">
+
+            <label>
+                Address / Location
+            </label>
+
+            <input
+                type="text"
+                name="address"
+                placeholder="Enter location"
+            >
+
+        </div>
+
+
+        <!-- Date of Visit -->
+
+        <div class="visitor-form-group">
+
+            <label>
+                Date of Visit *
+            </label>
+
+            <input
+                type="date"
+                name="date_of_visit"
+                value="{{ today or '' }}"
+                required
+            >
+
+        </div>
+
+
+        <!-- Invited By -->
+
+        <div class="visitor-form-group">
+
+            <label>
+                Invited By
+            </label>
+
+            <input
+                type="text"
+                name="invited_by"
+                placeholder="Who invited the visitor?"
+            >
+
+        </div>
+
+
+        <!-- Follow-up Status -->
+
+        <div class="visitor-form-group">
+
+            <label>
+                Follow-up Status
+            </label>
+
+            <select name="follow_up_status">
+
+                <option value="Pending">
+                    Pending
+                </option>
+
+                <option value="Contacted">
+                    Contacted
+                </option>
+
+                <option value="Converted">
+                    Converted
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <!-- Notes -->
+
+        <div class="visitor-form-group full-width">
+
+            <label>
+                Notes
+            </label>
+
+            <textarea
+                name="notes"
+                rows="5"
+                placeholder="Add any additional information..."
+            ></textarea>
+
+        </div>
+
+    </div>
+
+
+    <div class="visitor-form-actions">
+
+        <a
+            href="{{ url_for('main.visitors') }}"
+            class="btn btn-edit"
+        >
+            Cancel
+        </a>
+
+        <button
+            type="submit"
+            class="btn btn-primary"
+        >
+            Save Visitor
+        </button>
+
+    </div>
+
+</form>
+```
+
+</div>
+
+{% endblock %}

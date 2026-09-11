@@ -1,0 +1,52 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}
+Edit Event
+{% endblock %}
+
+{% block content %}
+
+<div class="form-card">
+
+    <h2>Edit Event</h2>
+
+    <form method="POST">
+
+        <label>Event Title</label>
+        <input
+            type="text"
+            name="title"
+            value="{{ event.title }}"
+            required
+        >
+
+        <label>Description</label>
+        <textarea
+            name="description"
+            rows="4"
+            required
+        >{{ event.description }}</textarea>
+
+        <label>Event Date</label>
+        <input
+            type="date"
+            name="event_date"
+            value="{{ event.event_date }}"
+            required
+        >
+
+        <br><br>
+
+        <button type="submit" class="btn btn-primary">
+            Update Event
+        </button>
+
+        <a href="/events" class="btn btn-edit">
+            Cancel
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}

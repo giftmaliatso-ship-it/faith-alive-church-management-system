@@ -1,0 +1,244 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}
+Members
+{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+
+    <div>
+        <h1>Church Members</h1>
+
+        <p>
+            Manage, search and monitor registered members of Faith Alive Church.
+        </p>
+    </div>
+
+</div>
+<div class="stats-container">
+
+
+    <div class="stat-card navy-card">
+
+        <h2>
+            {{ total_members }}
+        </h2>
+
+        <p>
+            Total Members
+        </p>
+
+    </div>
+
+
+
+    <div class="stat-card blue-card">
+
+        <h2>
+            {{ male_members }}
+        </h2>
+
+        <p>
+            Male Members
+        </p>
+
+    </div>
+
+
+
+    <div class="stat-card gold-card">
+
+        <h2>
+            {{ female_members }}
+        </h2>
+
+        <p>
+            Female Members
+        </p>
+
+    </div>
+
+
+
+    <div class="stat-card orange-card">
+
+        <h2>
+            {{ departments }}
+        </h2>
+
+        <p>
+            Departments
+        </p>
+
+    </div>
+
+
+</div>
+
+<div class="toolbar">
+
+    <a class="btn btn-primary" href="/members/add">
+        + Add Member
+    </a>
+
+    <form method="GET" action="/members" class="search-form">
+
+        <input
+            type="text"
+            name="search"
+            placeholder="Search by name, phone, email or department..."
+            value="{{ search }}"
+        >
+<select name="department">
+
+    <option value="">
+        All Departments
+    </option>
+
+
+    {% for dept in department_list %}
+
+    <option 
+        value="{{ dept[0] }}"
+        {% if department == dept[0] %}
+        selected
+        {% endif %}
+    >
+
+        {{ dept[0] }}
+
+    </option>
+
+    {% endfor %}
+
+</select>
+        <button class="btn btn-primary" type="submit">
+            Search
+        </button>
+
+        <a href="/members" class="btn btn-edit">
+            Reset
+        </a>
+
+    </form>
+
+</div>
+
+<br>
+
+  
+
+<br>
+
+<table>
+
+    <thead>
+        <tr>
+            <th>Photo</th>
+            <th>Name</th>
+            <th>Phone</th>
+            <th>Email</th>
+            <th>Department</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+    {% for member in members.items %}
+
+        <tr>
+
+            <td>
+
+                {% if member.photo %}
+
+                    <img
+                        src="{{ url_for('static', filename='uploads/members/' ~ member.photo) }}"
+                        class="member-table-photo"
+                    >
+
+                {% else %}
+
+                    <div class="member-default-photo">
+                        {{ member.full_name[0]|upper }}
+                    </div>
+
+                {% endif %}
+
+            </td>
+
+            <td>
+                {{ member.full_name }}
+            </td>
+
+            <td>
+                {{ member.phone }}
+            </td>
+
+            <td>
+                {{ member.email }}
+            </td>
+
+            <td>
+                {{ member.department }}
+            </td>
+
+            <td>
+
+                <a
+                    class="btn btn-primary"
+                    href="/members/profile/{{ member.id }}"
+                >
+                    View
+                </a>
+
+                <a
+                    class="btn btn-edit"
+                    href="/members/edit/{{ member.id }}"
+                >
+                    Edit
+                </a>
+
+                <a
+                    class="btn btn-delete"
+                    href="/members/delete/{{ member.id }}"
+                    onclick="return confirm('Delete this member?')"
+                >
+                    Delete
+                </a>
+
+            </td>
+
+        </tr>
+
+    {% endfor %}
+
+    </tbody>
+
+</table>
+
+<div class="pagination">
+
+    {% if members.has_prev %}
+        <a class="btn btn-edit"
+           href="{{ url_for('main.members', page=members.prev_num, search=search) }}">
+            ← Previous
+        </a>
+    {% endif %}
+
+    <span>
+        Page {{ members.page }} of {{ members.pages }}
+    </span>
+
+    {% if members.has_next %}
+        <a class="btn btn-edit"
+           href="{{ url_for('main.members', page=members.next_num, search=search) }}">
+            Next →
+        </a>
+    {% endif %}
+
+</div>
+{% endblock %}

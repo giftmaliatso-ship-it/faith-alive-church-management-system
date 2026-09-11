@@ -1,0 +1,130 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}
+Edit Finance Record
+{% endblock %}
+
+{% block content %}
+
+<div class="form-card finance-form-card">
+
+    <div class="finance-form-header">
+
+        <h1>
+            Edit Finance Record
+        </h1>
+
+        <p>
+            Update the details of this church financial transaction.
+        </p>
+
+    </div>
+
+
+    <form method="POST">
+
+        <div class="finance-form-grid">
+
+
+            <!-- Category -->
+
+            <div class="finance-form-group">
+
+                <label>
+                    Category *
+                </label>
+
+                <select
+                    name="category"
+                    required
+                >
+
+                    <option
+                        value="Income"
+                        {% if record.category == "Income" %}
+                            selected
+                        {% endif %}
+                    >
+                        Income
+                    </option>
+
+                    <option
+                        value="Expense"
+                        {% if record.category == "Expense" %}
+                            selected
+                        {% endif %}
+                    >
+                        Expense
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Amount -->
+
+            <div class="finance-form-group">
+
+                <label>
+                    Amount (KSh) *
+                </label>
+
+                <input
+                    type="number"
+                    name="amount"
+                    step="0.01"
+                    min="0"
+                    value="{{ record.amount }}"
+                    required
+                >
+
+            </div>
+
+
+            <!-- Description -->
+
+            <div class="finance-form-group full-width">
+
+                <label>
+                    Description *
+                </label>
+
+                <textarea
+                    name="description"
+                    rows="5"
+                    placeholder="Enter transaction description..."
+                    required
+                >{{ record.description }}</textarea>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- Actions -->
+
+        <div class="finance-form-actions">
+
+            <a
+                href="/finance"
+                class="btn btn-edit"
+            >
+                Cancel
+            </a>
+
+            <button
+                type="submit"
+                class="btn btn-primary"
+            >
+                Update Finance Record
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

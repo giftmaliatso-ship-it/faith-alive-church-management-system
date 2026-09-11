@@ -1,0 +1,309 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}
+Admin Profile
+{% endblock %}
+
+{% block content %}
+
+<div class="admin-profile-page">
+
+    <!-- PAGE HEADER -->
+
+    <div class="page-header">
+
+        <div>
+
+            <h1>
+                Admin Profile
+            </h1>
+
+            <p>
+                Manage your administrator profile, photo and password.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- ADMIN PROFILE CARD -->
+
+    <div class="admin-profile-card">
+
+
+        <!-- PROFILE PHOTO -->
+
+        <div class="admin-profile-photo-section">
+
+            {% if user.photo %}
+
+                <img
+                    src="{{ url_for('static', filename='uploads/admin/' ~ user.photo) }}"
+                    class="admin-profile-photo"
+                    alt="Admin Profile Photo"
+                >
+
+            {% else %}
+
+                <div class="admin-default-photo">
+                    {{ user.username[0]|upper }}
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- ADMIN INFORMATION -->
+
+        <div class="admin-profile-info">
+
+            <h2>
+                {{ user.username }}
+            </h2>
+
+            <span class="admin-role-badge">
+                {{ user.role|capitalize }}
+            </span>
+
+        </div>
+
+
+        <!-- UPDATE PHOTO -->
+
+        <form
+            method="POST"
+            enctype="multipart/form-data"
+            class="admin-photo-form"
+        >
+
+            <label>
+                Profile Photo
+            </label>
+
+            <input
+                type="file"
+                name="photo"
+                accept="image/*"
+                required
+            >
+
+            <small>
+                Choose a JPG, JPEG, PNG or WEBP image.
+            </small>
+
+            <button
+                type="submit"
+                class="btn btn-primary"
+            >
+                Update Profile Photo
+            </button>
+
+        </form>
+
+
+        <!-- REMOVE PHOTO -->
+
+        {% if user.photo %}
+
+        <form
+            method="POST"
+            action="{{ url_for('main.remove_admin_photo') }}"
+            class="admin-remove-photo-form"
+        >
+
+            <button
+                type="submit"
+                class="btn btn-delete"
+                onclick="return confirm('Remove your profile photo?')"
+            >
+                Remove Profile Photo
+            </button>
+
+        </form>
+
+        {% endif %}
+
+
+        <!-- CHANGE PASSWORD -->
+
+        <div class="change-password-section">
+
+
+            <!-- PASSWORD REQUIREMENTS -->
+
+            <div class="password-requirements">
+
+                <strong>
+                    Password Requirements
+                </strong>
+
+                <ul>
+
+                    <li>
+                        At least 8 characters
+                    </li>
+
+                    <li>
+                        At least one uppercase letter
+                    </li>
+
+                    <li>
+                        At least one lowercase letter
+                    </li>
+
+                    <li>
+                        At least one number
+                    </li>
+
+                    <li>
+                        At least one special character
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- PASSWORD TITLE -->
+
+            <h3>
+                Change Password
+            </h3>
+
+            <p>
+                Update your administrator login password.
+            </p>
+
+
+            <!-- PASSWORD FORM -->
+
+            <form
+                method="POST"
+                action="{{ url_for('main.change_admin_password') }}"
+                class="change-password-form"
+            >
+
+
+                <!-- CURRENT PASSWORD -->
+
+                <label for="current_password">
+                    Current Password
+                </label>
+
+                <div class="password-input-wrapper">
+
+                    <input
+                        type="password"
+                        name="current_password"
+                        id="current_password"
+                        required
+                    >
+
+                    <span
+                        class="toggle-password"
+                        onclick="togglePassword('current_password', this)"
+                    >
+                        👁️
+                    </span>
+
+                </div>
+
+
+                <!-- NEW PASSWORD -->
+
+                <label for="new_password">
+                    New Password
+                </label>
+
+                <div class="password-input-wrapper">
+
+                    <input
+                        type="password"
+                        name="new_password"
+                        id="new_password"
+                        required
+                    >
+
+                    <span
+                        class="toggle-password"
+                        onclick="togglePassword('new_password', this)"
+                    >
+                        👁️
+                    </span>
+
+                </div>
+
+
+                <!-- CONFIRM PASSWORD -->
+
+                <label for="confirm_password">
+                    Confirm New Password
+                </label>
+
+                <div class="password-input-wrapper">
+
+                    <input
+                        type="password"
+                        name="confirm_password"
+                        id="confirm_password"
+                        required
+                    >
+
+                    <span
+                        class="toggle-password"
+                        onclick="togglePassword('confirm_password', this)"
+                    >
+                        👁️
+                    </span>
+
+                </div>
+
+
+                <!-- CHANGE BUTTON -->
+
+                <button
+                    type="submit"
+                    class="btn btn-primary"
+                >
+                    Change Password
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- PASSWORD TOGGLE SCRIPT -->
+
+<script>
+
+function togglePassword(fieldId, icon) {
+
+    const passwordField =
+        document.getElementById(fieldId);
+
+    if (passwordField.type === "password") {
+
+        passwordField.type = "text";
+
+        icon.textContent = "🙈";
+
+    } else {
+
+        passwordField.type = "password";
+
+        icon.textContent = "👁️";
+
+    }
+
+}
+
+</script>
+
+{% endblock %}

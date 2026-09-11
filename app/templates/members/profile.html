@@ -1,0 +1,353 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}
+Member Profile
+{% endblock %}
+
+
+{% block content %}
+
+<div class="print-area profile-card">
+    <div class="print-header">
+
+    <img 
+        src="{{ url_for('static', filename='images/logo.png') }}"
+        class="print-logo"
+    >
+
+    <h1>
+        Faith Alive Church
+    </h1>
+
+    <p>
+        The Reigner's Palace
+    </p>
+
+    <h2>
+        Member Profile Report
+    </h2>
+
+    <p>
+        Printed: {{ today }}
+    </p>
+
+</div>
+
+    <a href="javascript:window.print()" class="btn btn-primary">
+    🖨 Print Profile
+</a>
+<a 
+    href="{{ url_for('main.member_profile_pdf', id=member.id) }}"
+    class="btn btn-edit">
+
+    📄 Download PDF
+
+</a>
+
+
+    <div class="profile-header">
+
+        {% if member.photo %}
+
+        <img
+            src="{{ url_for('static', filename='uploads/members/' ~ member.photo) }}"
+            class="profile-image"
+        >
+
+        {% else %}
+
+        <div class="profile-avatar">
+            {{ member.full_name[0]|upper }}
+        </div>
+
+        {% endif %}
+
+
+        <h1>
+            {{ member.full_name }}
+        </h1>
+
+        <p>
+            {{ member.department }}
+        </p>
+
+    </div>
+
+
+
+    <div class="profile-details">
+
+
+        <div>
+            <strong>Phone</strong>
+            <p>{{ member.phone }}</p>
+        </div>
+
+
+        <div>
+            <strong>Email</strong>
+            <p>{{ member.email }}</p>
+        </div>
+
+
+        <div>
+            <strong>Gender</strong>
+            <p>{{ member.gender }}</p>
+        </div>
+
+
+        <div>
+            <strong>Date Joined</strong>
+            <p>{{ member.date_joined }}</p>
+        </div>
+
+
+    </div>
+
+
+
+    <hr>
+
+<div class="stats-container">
+
+    <div class="stat-card navy-card">
+        <h2>{{ total_attendance }}</h2>
+        <p>Total Records</p>
+    </div>
+
+    <div class="stat-card blue-card">
+        <h2>{{ present_count }}</h2>
+        <p>Present</p>
+    </div>
+
+    <div class="stat-card orange-card">
+        <h2>{{ absent_count }}</h2>
+        <p>Absent</p>
+    </div>
+
+    <div class="stat-card gold-card">
+        <h2>{{ attendance_percentage }}%</h2>
+        <p>Attendance Rate</p>
+    </div>
+   <div class="stat-card blue-card">
+
+    <h2>
+        KSh {{ tithe_total | default(0) }}
+    </h2>
+
+    <p>
+        Tithes
+    </p>
+
+</div>
+
+
+<div class="stat-card orange-card">
+
+    <h2>
+        KSh {{ offering_total | default(0) }}
+    </h2>
+
+    <p>
+        Offerings
+    </p>
+
+</div>
+
+
+<div class="stat-card navy-card">
+
+    <h2>
+        KSh {{ donation_total | default(0) }}
+    </h2>
+
+    <p>
+        Donations
+    </p>
+
+</div>
+
+</div>
+
+<hr>
+
+
+    <h2>
+        Attendance History
+    </h2>
+
+
+    <table>
+
+        <tr>
+            <th>Date</th>
+            <th>Status</th>
+        </tr>
+
+
+        {% for record in attendance_records %}
+
+        <tr>
+
+            <td>
+                {{ record.date }}
+            </td>
+
+            <td>
+
+{% if record.status == "Present" %}
+
+<span class="badge badge-success">
+    Present
+</span>
+
+{% else %}
+
+<span class="badge badge-danger">
+    Absent
+</span>
+
+{% endif %}
+
+</td>
+
+        </tr>
+
+        {% endfor %}
+
+
+    </table>
+
+    <hr>
+
+<h2>
+    Giving Overview
+</h2>
+
+
+<div style="width:400px; margin:auto;">
+
+    <canvas id="givingChart"></canvas>
+
+</div>
+    <hr>
+
+<h2>
+    Giving History
+</h2>
+
+
+<table>
+
+    <thead>
+
+        <tr>
+            <th>Date</th>
+            <th>Category</th>
+            <th>Amount</th>
+            <th>Description</th>
+        </tr>
+
+    </thead>
+
+
+    <tbody>
+
+    {% for record in finance_records %}
+
+        <tr>
+
+            <td>
+                {{ record.date }}
+            </td>
+
+
+            <td>
+                {{ record.category }}
+            </td>
+
+
+            <td>
+                KSh {{ record.amount }}
+            </td>
+
+
+            <td>
+                {{ record.description }}
+            </td>
+
+        </tr>
+
+
+    {% else %}
+
+        <tr>
+
+            <td colspan="4">
+                No giving records found
+            </td>
+
+        </tr>
+
+    {% endfor %}
+
+    </tbody>
+
+</table>
+
+
+</div>
+<script>
+
+const ctx = document.getElementById('givingChart');
+
+
+new Chart(ctx, {
+
+    type: 'doughnut',
+
+    data: {
+
+        labels: [
+            'Tithes',
+            'Offerings',
+            'Donations'
+        ],
+
+        datasets: [{
+            
+            data: [
+                {{ tithe_total }},
+                {{ offering_total }},
+                {{ donation_total }}
+            ],
+
+            borderWidth: 2
+
+        }]
+
+    },
+
+
+    options: {
+
+        responsive: true,
+
+        plugins: {
+
+            legend: {
+
+                position: 'bottom'
+
+            }
+
+        }
+
+    }
+
+});
+
+</script>
+
+
+{% endblock %}

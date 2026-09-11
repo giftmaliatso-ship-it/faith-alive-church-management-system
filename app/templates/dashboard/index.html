@@ -1,0 +1,407 @@
+{% extends "layouts/base.html" %}
+
+
+{% block title %}
+Dashboard
+{% endblock %}
+
+
+{% block content %}
+
+
+<h1>
+Church Management Dashboard
+</h1>
+<div class="notification-box">
+
+<h3>
+🔔 Notifications
+</h3>
+
+
+<ul>
+
+<li>
+Upcoming Events: {{ total_events }}
+</li>
+
+
+<li>
+Registered Members: {{ total_members }}
+</li>
+
+
+<li>
+Attendance Records: {{ total_attendance }}
+</li>
+
+
+</ul>
+
+
+</div>
+
+<div class="card-container">
+
+
+<div class="card members-card">
+
+<h2>
+{{ total_members }}
+</h2>
+
+<p>
+Total Members
+</p>
+
+</div>
+
+
+
+<div class="card events-card">
+
+<h2>
+{{ total_events }}
+</h2>
+
+<p>
+Total Events
+</p>
+
+</div>
+
+
+
+<div class="card attendance-card">
+
+<h2>
+{{ total_attendance }}
+</h2>
+
+<p>
+Attendance Records
+</p>
+
+</div>
+
+
+
+<div class="card balance-card">
+
+<h2>
+KSh {{ balance }}
+</h2>
+
+<p>
+Current Balance
+</p>
+
+</div>
+<div class="card visitors-card">
+
+<h2>
+
+{{ total_visitors }}
+
+</h2>
+
+<p>
+
+Total Visitors
+
+</p>
+
+</div>
+
+
+<div class="card pending-card">
+
+<h2>
+
+{{ pending_followups }}
+
+</h2>
+
+<p>
+
+Pending Follow-ups
+
+</p>
+
+</div>
+
+
+<div class="card contacted-card">
+
+<h2>
+
+{{ contacted_visitors }}
+
+</h2>
+
+<p>
+
+Contacted Visitors
+
+</p>
+
+</div>
+
+
+<div class="card converted-card">
+
+<h2>
+
+{{ converted_visitors }}
+
+</h2>
+
+<p>
+
+Converted Visitors
+
+</p>
+
+</div>
+
+</div>
+
+
+<hr>
+
+
+<h2>
+Upcoming Events
+</h2>
+
+
+<table border="1" cellpadding="10">
+
+<tr>
+    <th>Event</th>
+    <th>Date</th>
+</tr>
+
+
+{% for event in upcoming_events %}
+
+<tr>
+
+<td>
+{{ event.title }}
+</td>
+
+
+<td>
+{{ event.event_date }}
+</td>
+
+</tr>
+
+
+{% endfor %}
+
+
+</table>
+
+<hr>
+
+
+<h2>
+Church Analytics
+</h2>
+
+
+<div class="chart-container">
+
+
+<canvas id="financeChart"></canvas>
+
+
+</div>
+
+
+<div class="chart-container">
+
+
+<canvas id="attendanceChart"></canvas>
+
+
+</div>
+<div class="chart-container">
+
+<canvas id="memberChart"></canvas>
+
+</div>
+
+
+<script>
+
+const memberChart =
+document.getElementById("memberChart");
+
+
+new Chart(memberChart, {
+
+    type:"line",
+
+    data:{
+
+        labels:[
+
+        {% for month in member_data.keys() %}
+            "{{ month }}",
+        {% endfor %}
+
+        ],
+
+        datasets:[{
+
+            label:"New Members",
+
+            data:[
+
+            {% for total in member_data.values() %}
+                {{ total }},
+            {% endfor %}
+
+            ]
+
+        }]
+
+    },
+
+
+    options:{
+
+        responsive:true
+
+    }
+
+});
+
+</script>
+
+<script>
+
+
+const financeChart =
+document.getElementById('financeChart');
+
+
+new Chart(financeChart, {
+
+
+type: 'doughnut',
+
+
+data: {
+
+
+labels: [
+"Income",
+"Expenses"
+],
+
+
+datasets: [{
+
+    data: [
+
+        {{ finance_data.income }},
+
+        {{ finance_data.expenses }}
+
+    ],
+
+    backgroundColor: [
+
+        "#FDDC15",
+
+        "#F85B06"
+
+    ],
+
+    borderColor: [
+
+        "#FFFFFF",
+
+        "#FFFFFF"
+
+    ],
+
+    borderWidth: 2
+
+}]
+
+},
+
+
+options: {
+
+responsive:true
+
+}
+
+
+});
+
+
+</script>
+
+<script>
+
+
+const attendanceChart =
+document.getElementById("attendanceChart");
+
+
+new Chart(attendanceChart, {
+
+
+    type: "bar",
+
+
+    data: {
+
+
+        labels: [
+
+            "Present",
+            "Absent"
+
+        ],
+
+
+        datasets: [{
+
+            label: "Attendance",
+
+            data: [
+
+                {{ attendance_data.present }},
+
+                {{ attendance_data.absent }}
+
+            ]
+
+        }]
+
+    },
+
+
+    options: {
+
+        responsive:true
+
+    }
+
+
+});
+
+
+</script>
+
+{% endblock %}
+
+

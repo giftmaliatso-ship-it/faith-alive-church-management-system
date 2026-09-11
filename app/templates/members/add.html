@@ -1,0 +1,151 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}
+Add Member
+{% endblock %}
+
+
+{% block content %}
+
+<div class="form-card">
+
+    <h1>
+        Add New Member
+    </h1>
+
+
+    <form method="POST" enctype="multipart/form-data">
+
+
+        <label>Full Name</label>
+
+        <input 
+            type="text" 
+            name="full_name" 
+            required
+        >
+
+
+
+        <label>Phone</label>
+
+        <input 
+            type="text" 
+            name="phone"
+        >
+
+
+
+        <label>Email</label>
+
+        <input 
+            type="email" 
+            name="email"
+        >
+
+
+
+        <label>Gender</label>
+
+        <select name="gender">
+
+            <option value="Male">
+                Male
+            </option>
+
+            <option value="Female">
+                Female
+            </option>
+
+        </select>
+
+
+
+        <label>Department</label>
+
+        <input 
+            type="text" 
+            name="department"
+        >
+
+
+
+        <label>Member Photo</label>
+
+<input
+    type="file"
+    name="photo"
+    id="memberPhoto"
+    accept="image/*"
+>
+
+<div class="photo-preview-container">
+
+    <img
+        id="photoPreview"
+        class="photo-preview"
+        alt="Member photo preview"
+    >
+
+    <p id="photoPreviewText">
+        Photo preview will appear here
+    </p>
+
+</div>
+
+
+        <button type="submit" class="btn btn-primary">
+            Save Member
+        </button>
+
+
+    </form>
+
+
+    <br>
+
+    <a class="btn btn-edit" href="/members">
+        Back to Members
+    </a>
+
+
+</div>
+<script>
+
+const memberPhoto =
+    document.getElementById("memberPhoto");
+
+const photoPreview =
+    document.getElementById("photoPreview");
+
+const photoPreviewText =
+    document.getElementById("photoPreviewText");
+
+
+memberPhoto.addEventListener("change", function() {
+
+    const file = this.files[0];
+
+    if (file) {
+
+        photoPreview.src =
+            URL.createObjectURL(file);
+
+        photoPreview.style.display = "block";
+
+        photoPreviewText.style.display = "none";
+
+    } else {
+
+        photoPreview.src = "";
+
+        photoPreview.style.display = "none";
+
+        photoPreviewText.style.display = "block";
+
+    }
+
+});
+
+</script>
+{% endblock %}

@@ -1,0 +1,20 @@
+# Environment variables
+.env
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environment
+venv/
+env/
+
+# Uploaded files
+app/static/uploads/
+
+# Instance files
+instance/
+
+# IDE settings
+.vscode/
+.idea/

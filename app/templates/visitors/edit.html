@@ -1,0 +1,217 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}
+Edit Visitor
+{% endblock %}
+
+{% block content %}
+
+<div class="form-card visitor-form-card">
+
+    <div class="visitor-form-header">
+
+        <h1>
+            Edit Visitor
+        </h1>
+
+        <p>
+            Update visitor information and follow-up details.
+        </p>
+
+    </div>
+
+
+    <form method="POST">
+
+        <div class="visitor-form-grid">
+
+            <!-- Full Name -->
+
+            <div class="visitor-form-group">
+
+                <label>
+                    Full Name *
+                </label>
+
+                <input
+                    type="text"
+                    name="full_name"
+                    value="{{ visitor.full_name }}"
+                    required
+                >
+
+            </div>
+
+
+            <!-- Phone -->
+
+            <div class="visitor-form-group">
+
+                <label>
+                    Phone Number
+                </label>
+
+                <input
+                    type="text"
+                    name="phone"
+                    value="{{ visitor.phone or '' }}"
+                >
+
+            </div>
+
+
+            <!-- Email -->
+
+            <div class="visitor-form-group">
+
+                <label>
+                    Email Address
+                </label>
+
+                <input
+                    type="email"
+                    name="email"
+                    value="{{ visitor.email or '' }}"
+                >
+
+            </div>
+
+
+            <!-- Address -->
+
+            <div class="visitor-form-group">
+
+                <label>
+                    Address / Location
+                </label>
+
+                <input
+                    type="text"
+                    name="address"
+                    value="{{ visitor.address or '' }}"
+                >
+
+            </div>
+
+
+            <!-- Date of Visit -->
+
+            <div class="visitor-form-group">
+
+                <label>
+                    Date of Visit *
+                </label>
+
+                <input
+                    type="date"
+                    name="date_of_visit"
+                    value="{{ visitor.date_of_visit }}"
+                    required
+                >
+
+            </div>
+
+
+            <!-- Invited By -->
+
+            <div class="visitor-form-group">
+
+                <label>
+                    Invited By
+                </label>
+
+                <input
+                    type="text"
+                    name="invited_by"
+                    value="{{ visitor.invited_by or '' }}"
+                >
+
+            </div>
+
+
+            <!-- Follow-up Status -->
+
+            <div class="visitor-form-group">
+
+                <label>
+                    Follow-up Status
+                </label>
+
+                <select name="follow_up_status">
+
+                    <option
+                        value="Pending"
+                        {% if visitor.follow_up_status == "Pending" %}
+                            selected
+                        {% endif %}
+                    >
+                        Pending
+                    </option>
+
+                    <option
+                        value="Contacted"
+                        {% if visitor.follow_up_status == "Contacted" %}
+                            selected
+                        {% endif %}
+                    >
+                        Contacted
+                    </option>
+
+                    <option
+                        value="Converted"
+                        {% if visitor.follow_up_status == "Converted" %}
+                            selected
+                        {% endif %}
+                    >
+                        Converted
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Notes -->
+
+            <div class="visitor-form-group full-width">
+
+                <label>
+                    Notes
+                </label>
+
+                <textarea
+                    name="notes"
+                    rows="5"
+                    placeholder="Add any additional information..."
+                >{{ visitor.notes or '' }}</textarea>
+
+            </div>
+
+        </div>
+
+
+        <!-- Actions -->
+
+        <div class="visitor-form-actions">
+
+            <a
+                href="{{ url_for('main.visitors') }}"
+                class="btn btn-edit"
+            >
+                Cancel
+            </a>
+
+            <button
+                type="submit"
+                class="btn btn-primary"
+            >
+                Update Visitor
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

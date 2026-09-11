@@ -1,0 +1,293 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}
+Visitors
+{% endblock %}
+
+{% block content %}
+
+<div class="visitors-page">
+
+```
+<!-- Page Header -->
+<div class="page-header">
+
+    <div>
+        <h1>Church Visitors</h1>
+
+        <p>
+            Manage church visitors and monitor follow-ups.
+        </p>
+    </div>
+
+    <a
+        href="{{ url_for('main.add_visitor') }}"
+        class="btn btn-primary"
+    >
+        + Add Visitor
+    </a>
+
+</div>
+
+
+<!-- Visitor Statistics -->
+<div class="visitor-stats">
+
+    <div class="visitor-stat-card total">
+
+        <h2>
+            {{ total_visitors }}
+        </h2>
+
+        <p>
+            Total Visitors
+        </p>
+
+    </div>
+
+
+    <div class="visitor-stat-card pending">
+
+        <h2>
+            {{ pending_followups }}
+        </h2>
+
+        <p>
+            Pending Follow-ups
+        </p>
+
+    </div>
+
+
+    <div class="visitor-stat-card contacted">
+
+        <h2>
+            {{ contacted_visitors }}
+        </h2>
+
+        <p>
+            Contacted
+        </p>
+
+    </div>
+
+
+    <div class="visitor-stat-card converted">
+
+        <h2>
+            {{ converted_visitors }}
+        </h2>
+
+        <p>
+            Converted
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- Search and Filter -->
+<div class="visitor-toolbar">
+
+    <form
+        method="GET"
+        action="{{ url_for('main.visitors') }}"
+        class="visitor-search-form"
+    >
+
+        <input
+            type="text"
+            name="search"
+            placeholder="Search visitor..."
+            value="{{ search }}"
+        >
+
+
+        <select name="status">
+
+            <option value="">
+                All Follow-up Status
+            </option>
+
+            <option
+                value="Pending"
+                {% if status == "Pending" %}selected{% endif %}
+            >
+                Pending
+            </option>
+
+            <option
+                value="Contacted"
+                {% if status == "Contacted" %}selected{% endif %}
+            >
+                Contacted
+            </option>
+
+            <option
+                value="Converted"
+                {% if status == "Converted" %}selected{% endif %}
+            >
+                Converted
+            </option>
+
+        </select>
+
+
+        <button
+            type="submit"
+            class="btn btn-primary"
+        >
+            Search
+        </button>
+
+    </form>
+
+</div>
+
+
+<!-- Visitors Table -->
+<div class="visitor-table-card">
+
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>#</th>
+                    <th>Name</th>
+                    <th>Phone</th>
+                    <th>Date of Visit</th>
+                    <th>Invited By</th>
+                    <th>Follow-up</th>
+                    <th>Actions</th>
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for visitor in visitors %}
+
+                <tr>
+
+                    <td>
+                        {{ loop.index }}
+                    </td>
+
+
+                    <td>
+                        <strong>
+                            {{ visitor.full_name }}
+                        </strong>
+                    </td>
+
+
+                    <td>
+                        {{ visitor.phone or "-" }}
+                    </td>
+
+
+                    <td>
+                        {{ visitor.date_of_visit }}
+                    </td>
+
+
+                    <td>
+                        {{ visitor.invited_by or "-" }}
+                    </td>
+
+
+                    <td>
+
+                        {% if visitor.follow_up_status == "Pending" %}
+
+                            <span class="visitor-badge pending-badge">
+                                Pending
+                            </span>
+
+                        {% elif visitor.follow_up_status == "Contacted" %}
+
+                            <span class="visitor-badge contacted-badge">
+                                Contacted
+                            </span>
+
+                        {% elif visitor.follow_up_status == "Converted" %}
+
+                            <span class="visitor-badge converted-badge">
+                                Converted
+                            </span>
+
+                        {% else %}
+
+                            <span class="visitor-badge default-badge">
+                                {{ visitor.follow_up_status }}
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <td>
+
+                        <a
+                            href="{{ url_for(
+                                'main.edit_visitor',
+                                id=visitor.id
+                            ) }}"
+                            class="btn btn-edit"
+                        >
+                            Edit
+                        </a>
+
+
+                        <a
+                            href="{{ url_for(
+                                'main.delete_visitor',
+                                id=visitor.id
+                            ) }}"
+                            class="btn btn-delete"
+                            onclick="return confirm('Delete this visitor?');"
+                        >
+                            Delete
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+
+                    <td colspan="7" class="empty-visitors">
+
+                        <div>
+                            <strong>No visitors found.</strong>
+                            <p>
+                                Try changing your search or filter.
+                            </p>
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+```
+
+</div>
+
+{% endblock %}

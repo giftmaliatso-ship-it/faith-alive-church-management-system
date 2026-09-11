@@ -1,0 +1,63 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}
+Events
+{% endblock %}
+
+{% block content %}
+
+<h1>Church Events</h1>
+
+<a class="btn btn-primary" href="/events/add">
+    + Add Event
+</a>
+
+<br><br>
+
+<table>
+
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Event Date</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+    {% for event in events %}
+
+        <tr>
+
+            <td>{{ event.title }}</td>
+
+            <td>{{ event.description }}</td>
+
+            <td>{{ event.event_date }}</td>
+
+            <td>
+
+                <a class="btn btn-edit"
+                   href="/events/edit/{{ event.id }}">
+                    Edit
+                </a>
+
+                <a class="btn btn-delete"
+                   href="/events/delete/{{ event.id }}"
+                   onclick="return confirm('Delete this event?')">
+                    Delete
+                </a>
+
+            </td>
+
+        </tr>
+
+    {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% endblock %}

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>
+{% block title %}
+Church Management System
+{% endblock %}
+</title>
+
+
+<link rel="stylesheet" 
+href="{{ url_for('static', filename='css/style.css') }}">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+
+<body>
+
+
+<div class="layout">
+
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+
+        <div class="logo">
+
+
+<img src="{{ url_for('static', filename='images/logo.png') }}"
+class="church-logo">
+
+
+<h3>
+Faith Alive Church
+</h3>
+
+
+<p>
+Management System
+</p>
+
+
+</div>
+
+
+        <nav>
+
+
+            <a href="/">
+                Dashboard
+            </a>
+
+
+           <a href="/members">
+    Members
+</a>
+
+
+<a href="/visitors">
+    Visitors
+</a>
+
+
+<a href="/attendance">
+    Attendance
+</a>
+
+
+            <a href="/events">
+                Events
+            </a>
+
+
+            <a href="/finance">
+                Finance
+            </a>
+
+
+            <a href="/logout">
+                Logout
+            </a>
+          <a
+    href="{{ url_for('main.admin_profile') }}"
+    class="user-profile"
+>
+
+    <div class="profile-icon">
+
+        {% if current_user and current_user.photo %}
+        <!-- DEBUG PHOTO: {{ current_user.photo }} -->
+
+            <img
+                src="{{ url_for('static', filename='uploads/admin/' ~ current_user.photo) }}"
+                alt="Admin Profile Photo"
+                class="sidebar-profile-photo"
+            >
+
+        {% else %}
+
+            👤
+
+        {% endif %}
+
+    </div>
+
+    <h4>
+        {{ current_user.username if current_user else "Admin" }}
+    </h4>
+
+    <p>
+        Administrator
+    </p>
+
+</a>
+
+        </nav>
+
+
+    </aside>
+
+
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="content">
+
+<!-- Flash Messages -->
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+
+    {% if messages %}
+
+        <div class="flash-messages">
+
+            {% for category, message in messages %}
+
+                <div class="flash-message flash-{{ category }}">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% endif %}
+
+{% endwith %}
+        {% block content %}
+
+        {% endblock %}
+
+
+    </main>
+
+
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</body>
+
+</html>
