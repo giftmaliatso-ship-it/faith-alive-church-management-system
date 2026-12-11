@@ -22,3 +22,8 @@ class Config:
     SQLALCHEMY_TRACK_MODIFICATIONS = False
 
     UPLOAD_FOLDER = "app/static/uploads"
+
+
+    # M-Pesa Buy Goods Payment Details
+    MPESA_TILL_NUMBER = "5354439"
+    CHURCH_NAME = "Faith Alive Church"

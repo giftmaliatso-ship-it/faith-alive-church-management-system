@@ -18,3 +18,13 @@ instance/
 # IDE settings
 .vscode/
 .idea/
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs
+*.log
+
+# Python environment
+.env.*

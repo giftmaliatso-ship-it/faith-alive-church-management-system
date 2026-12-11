@@ -24,6 +24,16 @@ from reportlab.lib import colors
 
 main = Blueprint("main", __name__)
 
+@main.route("/contributions")
+@login_required
+def contributions():
+    till_number = current_app.config["MPESA_TILL_NUMBER"]
+
+    return render_template(
+        "contributions/index.html",
+        till_number=till_number
+    )
+
 
 @main.route("/")
 @login_required
@@ -97,9 +107,15 @@ def dashboard():
             member_data[month] = 1
 
 
-    upcoming_events = Event.query.order_by(
+
+
+
+    upcoming_events = Event.query.filter(
+        Event.event_date >= date.today()
+    ).order_by(
         Event.event_date.asc()
     ).limit(5).all()
+
 
 
     return render_template(
@@ -1410,6 +1426,46 @@ def add_finance():
         members=members
     )
 
+@main.route("/contributions/record", methods=["GET", "POST"])
+@login_required
+def record_contribution():
+
+    members = Member.query.order_by(
+        Member.full_name.asc()
+    ).all()
+
+    if request.method == "POST":
+
+        member_id = request.form.get("member_id") or None
+
+        category = request.form.get("category")
+        amount = request.form.get("amount")
+        transaction_code = request.form.get("transaction_code")
+        contributor_name = request.form.get("contributor_name")
+
+        description = (
+            f"Contributor: {contributor_name}. "
+            f"Giving Category: {category}. "
+            f"M-Pesa Transaction Code: {transaction_code}"
+        )
+
+        record = Finance(
+            member_id=member_id,
+            category="Income",
+            amount=float(amount),
+            description=description,
+            date=date.today()
+        )
+
+        db.session.add(record)
+        db.session.commit()
+
+        return redirect(url_for("main.finance"))
+
+    return render_template(
+        "contributions/record.html",
+        members=members
+    )
 @main.route("/finance/edit/<int:id>", methods=["GET", "POST"])
 @login_required
 def edit_finance(id):

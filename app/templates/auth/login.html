@@ -1,85 +1,255 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Church Management System - Login</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Faith Alive Church - Admin Login</title>
 
     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
             font-family: Arial, sans-serif;
-            background: #f4f6f9;
+            min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 20% 30%, #102d65 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, #35105e 0%, transparent 40%),
+                #050816;
         }
 
-        .login-box {
-            background: white;
-            width: 350px;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 5px 15px #ccc;
+        /* Animated background glow */
+
+        body::before {
+            content: "";
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            background: #00d9ff;
+            filter: blur(180px);
+            opacity: 0.13;
+            top: -150px;
+            left: -150px;
+            animation: floatGlow 8s infinite alternate;
         }
+
+        body::after {
+            content: "";
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            background: #a100ff;
+            filter: blur(180px);
+            opacity: 0.16;
+            bottom: -150px;
+            right: -150px;
+            animation: floatGlow 8s infinite alternate-reverse;
+        }
+
+        @keyframes floatGlow {
+            from {
+                transform: translate(0, 0);
+            }
+            to {
+                transform: translate(100px, 60px);
+            }
+        }
+
+        /* Login container */
+
+        .login-box {
+    position: relative;
+    z-index: 2;
+    width: 390px;
+    padding: 40px 35px;
+    border-radius: 18px;
+    background: rgba(8, 17, 42, 0.94);
+    border: 1px solid #00d9ff;
+
+    box-shadow:
+        0 0 10px #00d9ff,
+        0 0 25px rgba(0, 217, 255, 0.6),
+        0 0 55px rgba(161, 0, 255, 0.35),
+        inset 0 0 20px rgba(0, 217, 255, 0.08);
+
+    animation: neonCycle 6s linear infinite;
+}
+       @keyframes neonCycle {
+    0% {
+        border-color: #00d9ff;
+        box-shadow: 0 0 12px #00d9ff, 0 0 30px #00d9ff;
+    }
+
+    25% {
+        border-color: #a100ff;
+        box-shadow: 0 0 12px #a100ff, 0 0 30px #a100ff;
+    }
+
+    50% {
+        border-color: #ff0080;
+        box-shadow: 0 0 12px #ff0080, 0 0 30px #ff0080;
+    }
+
+    75% {
+        border-color: #00ff88;
+        box-shadow: 0 0 12px #00ff88, 0 0 30px #00ff88;
+    }
+
+    100% {
+        border-color: #00d9ff;
+        box-shadow: 0 0 12px #00d9ff, 0 0 30px #00d9ff;
+    }
+}
+
+        /* Heading */
 
         h2 {
             text-align: center;
-            color: #b8860b;
+            color: #ffffff;
+            font-size: 27px;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            text-shadow:
+                0 0 8px #00d9ff,
+                0 0 20px #00d9ff;
         }
 
-        input {
-            width: 100%;
-            padding: 12px;
-            margin: 10px 0;
-            border: 1px solid #ccc;
-            border-radius: 5px;
+        .subtitle {
+            text-align: center;
+            color: #9cb5d9;
+            font-size: 12px;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
         }
+
+        /* Input fields */
+
+        input {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            margin: 18px 0;
+            border: 1px solid #245b83;
+            border-radius: 8px;
+            background: rgba(5, 12, 30, 0.9);
+            color: #ffffff;
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s ease;
+        }
+
+        input::placeholder {
+            color: #8da6c8;
+        }
+
+        input:focus {
+            border-color: #00d9ff;
+            box-shadow:
+                0 0 8px #00d9ff,
+                0 0 20px rgba(0, 217, 255, 0.5);
+        }
+
+        /* Login button */
 
         button {
             width: 100%;
-            padding: 12px;
-            background: #b8860b;
+            padding: 14px;
+            margin-top: 15px;
+            background: linear-gradient(90deg, #007bff, #8a2be2);
             color: white;
-            border: none;
-            border-radius: 5px;
+            border: 1px solid #00d9ff;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+            letter-spacing: 2px;
             cursor: pointer;
+            transition: 0.3s ease;
+            box-shadow:
+                0 0 10px #007bff,
+                0 0 20px rgba(0, 217, 255, 0.4);
         }
 
         button:hover {
-            background: #8b6508;
+            transform: translateY(-3px);
+            background: linear-gradient(90deg, #00bfff, #a100ff);
+            box-shadow:
+                0 0 15px #00d9ff,
+                0 0 35px #8a2be2;
         }
-    </style>
 
+        /* Footer */
+
+        .login-footer {
+            margin-top: 25px;
+            text-align: center;
+            color: #7189ad;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 450px) {
+            .login-box {
+                width: calc(100% - 35px);
+                padding: 35px 25px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+
+    </style>
 </head>
 
 <body>
 
-<div class="login-box">
+    <div class="login-box">
 
-    <h2>Admin Login</h2>
+        <h2>ADMIN LOGIN</h2>
 
-    <form method="POST">
+        <p class="subtitle">FAITH ALIVE CHURCH</p>
 
-        <input 
-            type="text" 
-            name="username" 
-            placeholder="Username"
-            required
-        >
+        <form method="POST">
 
-        <input 
-            type="password" 
-            name="password" 
-            placeholder="Password"
-            required
-        >
+            <input
+                type="text"
+                name="username"
+                placeholder="Username"
+                autocomplete="username"
+                required
+            >
 
-        <button type="submit">
-            Login
-        </button>
+            <input
+                type="password"
+                name="password"
+                placeholder="Password"
+                autocomplete="current-password"
+                required
+            >
 
-    </form>
+            <button type="submit">
+                LOGIN
+            </button>
 
-</div>
+        </form>
+
+        <div class="login-footer">
+            THE REIGNER'S PALACE
+        </div>
+
+    </div>
 
 </body>
 </html>

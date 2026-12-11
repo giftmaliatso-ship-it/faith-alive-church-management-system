@@ -1,0 +1,114 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}
+Church Contributions
+{% endblock %}
+
+{% block content %}
+
+<div class="contributions-page">
+
+    <div class="contributions-header">
+    <h1>Church Contributions</h1>
+    <p>Support the work of God through your giving.</p>
+
+    <a href="{{ url_for('main.record_contribution') }}"
+       class="record-contribution-btn">
+        <i class="fas fa-plus-circle"></i>
+        Record Contribution
+    </a>
+</div>
+
+    <div class="mpesa-card">
+
+        <div class="mpesa-logo">
+            M-PESA
+        </div>
+
+        <h2>Faith Alive Church</h2>
+        <p>Pay your contributions using M-Pesa Buy Goods.</p>
+
+        <div class="till-label">OUR BUY GOODS TILL NUMBER</div>
+
+        <div class="till-number">
+    {{ till_number }}
+</div>
+
+<button class="copy-till-btn"
+        onclick="copyTillNumber()">
+    <i class="fas fa-copy"></i> Copy Till Number
+</button>
+
+<script>
+function copyTillNumber() {
+    navigator.clipboard.writeText("{{ till_number }}")
+        .then(function() {
+            alert("Till Number copied successfully!");
+        })
+        .catch(function() {
+            alert("Unable to copy. Please copy the Till Number manually.");
+        });
+}
+</script>
+
+        <p class="payment-note">
+            Use the Till Number above to make your contribution.
+        </p>
+
+    </div>
+    <div class="payment-instructions">
+
+    <h2>How to Make Your Contribution</h2>
+
+    <div class="instruction-list">
+
+        <div class="instruction-item">
+            <span>1</span>
+            <p>Open M-Pesa on your phone.</p>
+        </div>
+
+        <div class="instruction-item">
+            <span>2</span>
+            <p>Select Lipa na M-Pesa.</p>
+        </div>
+
+        <div class="instruction-item">
+            <span>3</span>
+            <p>Select Buy Goods and Services.</p>
+        </div>
+
+        <div class="instruction-item">
+            <span>4</span>
+            <p>Enter Till Number <strong>5354439</strong>.</p>
+        </div>
+
+        <div class="instruction-item">
+            <span>5</span>
+            <p>Enter your contribution amount.</p>
+        </div>
+
+        <div class="instruction-item">
+            <span>6</span>
+            <p>Enter your M-Pesa PIN and confirm.</p>
+        </div>
+
+    </div>
+
+</div>
+
+    <div class="giving-categories">
+        <h2>Giving Categories</h2>
+
+        <div class="category-grid">
+            <div class="category-card">Tithe</div>
+            <div class="category-card">Offering</div>
+            <div class="category-card">Thanksgiving</div>
+            <div class="category-card">Building Fund</div>
+            <div class="category-card">Missions</div>
+            <div class="category-card">Special Donations</div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

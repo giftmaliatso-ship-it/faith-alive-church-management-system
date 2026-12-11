@@ -105,7 +105,7 @@ class Finance(db.Model):
         "Member",
         backref="finance_records"
     )
-    from datetime import datetime
+    
 
 class Visitor(db.Model):
     __tablename__ = "visitors"

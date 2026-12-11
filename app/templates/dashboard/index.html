@@ -1,407 +1,334 @@
-{% extends "layouts/base.html" %}
-
+ {% extends "layouts/base.html" %}
 
 {% block title %}
 Dashboard
 {% endblock %}
 
-
 {% block content %}
 
+<div class="dashboard-page">
 
-<h1>
-Church Management Dashboard
-</h1>
-<div class="notification-box">
+    <!-- Dashboard Header -->
+    <div class="dashboard-header">
+        <div>
+            <h1>Church Management Dashboard</h1>
+            <p>Welcome to Faith Alive Church administration overview.</p>
+        </div>
+        <div class="dashboard-label">
+            <span class="status-dot"></span>
+            Management Overview
+        </div>
+    </div>
 
-<h3>
-🔔 Notifications
-</h3>
+    <!-- Notifications -->
+    <div class="notification-box">
+        <div class="notification-heading">
+            <span class="notification-icon">🔔</span>
+            <div>
+                <h3>Notifications & Overview</h3>
+                <p>Latest church activity summary</p>
+            </div>
+        </div>
 
+        <div class="notification-items">
+            <div class="notification-item">
+                <span>Upcoming Events</span>
+                <strong>{{ total_events }}</strong>
+            </div>
 
-<ul>
+            <div class="notification-item">
+                <span>Registered Members</span>
+                <strong>{{ total_members }}</strong>
+            </div>
 
-<li>
-Upcoming Events: {{ total_events }}
-</li>
+            <div class="notification-item">
+                <span>Attendance Records</span>
+                <strong>{{ total_attendance }}</strong>
+            </div>
+        </div>
+    </div>
 
+    <!-- Statistics -->
+    <div class="dashboard-section-heading">
+        <h2>Church Statistics</h2>
+        <p>A quick overview of church records and activities.</p>
+    </div>
 
-<li>
-Registered Members: {{ total_members }}
-</li>
+    <div class="card-container">
 
+        <div class="card members-card">
+            <div class="stat-icon">👥</div>
+            <h2>{{ total_members }}</h2>
+            <p>Total Members</p>
+        </div>
 
-<li>
-Attendance Records: {{ total_attendance }}
-</li>
+        <div class="card events-card">
+            <div class="stat-icon">📅</div>
+            <h2>{{ total_events }}</h2>
+            <p>Total Events</p>
+        </div>
 
+        <div class="card attendance-card">
+            <div class="stat-icon">📋</div>
+            <h2>{{ total_attendance }}</h2>
+            <p>Attendance Records</p>
+        </div>
 
-</ul>
+        <div class="card balance-card">
+            <div class="stat-icon">💰</div>
+            <h2>KSh {{ balance }}</h2>
+            <p>Current Balance</p>
+        </div>
 
+        <div class="card visitors-card">
+            <div class="stat-icon">🤝</div>
+            <h2>{{ total_visitors }}</h2>
+            <p>Total Visitors</p>
+        </div>
+
+        <div class="card pending-card">
+            <div class="stat-icon">⏳</div>
+            <h2>{{ pending_followups }}</h2>
+            <p>Pending Follow-ups</p>
+        </div>
+
+        <div class="card contacted-card">
+            <div class="stat-icon">📞</div>
+            <h2>{{ contacted_visitors }}</h2>
+            <p>Contacted Visitors</p>
+        </div>
+
+        <div class="card converted-card">
+            <div class="stat-icon">⭐</div>
+            <h2>{{ converted_visitors }}</h2>
+            <p>Converted Visitors</p>
+        </div>
+
+    </div>
+
+    <!-- Upcoming Events -->
+    <div class="dashboard-section-heading">
+        <h2>Upcoming Events</h2>
+        <p>Keep track of scheduled church activities.</p>
+    </div>
+
+    <div class="dashboard-table-container">
+        <table class="dashboard-table">
+            <thead>
+                <tr>
+                    <th>Event Name</th>
+                    <th>Event Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for event in upcoming_events %}
+                <tr>
+                    <td>{{ event.title }}</td>
+                    <td>{{ event.event_date }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="2" class="empty-table-message">
+                        No upcoming events available.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Analytics -->
+    <div class="dashboard-section-heading analytics-heading">
+        <h2>Church Analytics</h2>
+        <p>Visual insights into church finances, attendance and membership.</p>
+    </div>
+
+    <div class="dashboard-charts-grid">
+
+        <!-- Finance Chart -->
+        <div class="chart-container">
+            <div class="chart-header">
+                <h3>Financial Overview</h3>
+                <p>Income versus expenses</p>
+            </div>
+
+            <div class="chart-canvas-wrap finance-chart-wrap">
+                <canvas id="financeChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Attendance Chart -->
+        <div class="chart-container">
+            <div class="chart-header">
+                <h3>Attendance Overview</h3>
+                <p>Present versus absent records</p>
+            </div>
+
+            <div class="chart-canvas-wrap">
+                <canvas id="attendanceChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Membership Chart -->
+        <div class="chart-container member-chart-panel">
+            <div class="chart-header">
+                <h3>Membership Growth</h3>
+                <p>New members registered each month</p>
+            </div>
+
+            <div class="chart-canvas-wrap">
+                <canvas id="memberChart"></canvas>
+            </div>
+        </div>
+
+    </div>
 
 </div>
 
-<div class="card-container">
-
-
-<div class="card members-card">
-
-<h2>
-{{ total_members }}
-</h2>
-
-<p>
-Total Members
-</p>
-
-</div>
-
-
-
-<div class="card events-card">
-
-<h2>
-{{ total_events }}
-</h2>
-
-<p>
-Total Events
-</p>
-
-</div>
-
-
-
-<div class="card attendance-card">
-
-<h2>
-{{ total_attendance }}
-</h2>
-
-<p>
-Attendance Records
-</p>
-
-</div>
-
-
-
-<div class="card balance-card">
-
-<h2>
-KSh {{ balance }}
-</h2>
-
-<p>
-Current Balance
-</p>
-
-</div>
-<div class="card visitors-card">
-
-<h2>
-
-{{ total_visitors }}
-
-</h2>
-
-<p>
-
-Total Visitors
-
-</p>
-
-</div>
-
-
-<div class="card pending-card">
-
-<h2>
-
-{{ pending_followups }}
-
-</h2>
-
-<p>
-
-Pending Follow-ups
-
-</p>
-
-</div>
-
-
-<div class="card contacted-card">
-
-<h2>
-
-{{ contacted_visitors }}
-
-</h2>
-
-<p>
-
-Contacted Visitors
-
-</p>
-
-</div>
-
-
-<div class="card converted-card">
-
-<h2>
-
-{{ converted_visitors }}
-
-</h2>
-
-<p>
-
-Converted Visitors
-
-</p>
-
-</div>
-
-</div>
-
-
-<hr>
-
-
-<h2>
-Upcoming Events
-</h2>
-
-
-<table border="1" cellpadding="10">
-
-<tr>
-    <th>Event</th>
-    <th>Date</th>
-</tr>
-
-
-{% for event in upcoming_events %}
-
-<tr>
-
-<td>
-{{ event.title }}
-</td>
-
-
-<td>
-{{ event.event_date }}
-</td>
-
-</tr>
-
-
-{% endfor %}
-
-
-</table>
-
-<hr>
-
-
-<h2>
-Church Analytics
-</h2>
-
-
-<div class="chart-container">
-
-
-<canvas id="financeChart"></canvas>
-
-
-</div>
-
-
-<div class="chart-container">
-
-
-<canvas id="attendanceChart"></canvas>
-
-
-</div>
-<div class="chart-container">
-
-<canvas id="memberChart"></canvas>
-
-</div>
-
-
+<!-- Chart.js Dashboard Scripts -->
 <script>
 
-const memberChart =
-document.getElementById("memberChart");
+document.addEventListener("DOMContentLoaded", function () {
 
+    if (typeof Chart === "undefined") {
+        console.error("Chart.js is not loaded. Check layouts/base.html.");
+        return;
+    }
 
-new Chart(memberChart, {
+    // Membership Growth Chart
+    const memberCanvas = document.getElementById("memberChart");
 
-    type:"line",
+    if (memberCanvas) {
+        new Chart(memberCanvas, {
+            type: "line",
 
-    data:{
+            data: {
+                labels: {{ member_data.keys() | list | tojson }},
+                datasets: [{
+                    label: "New Members",
+                    data: {{ member_data.values() | list | tojson }},
+                    borderColor: "#1D5B97",
+                    backgroundColor: "rgba(77, 163, 226, 0.18)",
+                    fill: true,
+                    tension: 0.35,
+                    pointRadius: 5,
+                    pointBackgroundColor: "#F85B06"
+                }]
+            },
 
-        labels:[
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: "top"
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            precision: 0
+                        }
+                    }
+                }
+            }
+        });
+    }
 
-        {% for month in member_data.keys() %}
-            "{{ month }}",
-        {% endfor %}
+    // Finance Chart
+    const financeCanvas = document.getElementById("financeChart");
 
-        ],
+    if (financeCanvas) {
+        new Chart(financeCanvas, {
+            type: "doughnut",
 
-        datasets:[{
+            data: {
+                labels: ["Income", "Expenses"],
 
-            label:"New Members",
+                datasets: [{
+                    data: [
+                        {{ finance_data.income }},
+                        {{ finance_data.expenses }}
+                    ],
 
-            data:[
+                    backgroundColor: [
+                        "#1D5B97",
+                        "#F85B06"
+                    ],
 
-            {% for total in member_data.values() %}
-                {{ total }},
-            {% endfor %}
+                    borderColor: "#FFFFFF",
+                    borderWidth: 3,
+                    hoverOffset: 8
+                }]
+            },
 
-            ]
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
 
-        }]
+                plugins: {
+                    legend: {
+                        position: "bottom"
+                    }
+                }
+            }
+        });
+    }
 
-    },
+    // Attendance Chart
+    const attendanceCanvas = document.getElementById("attendanceChart");
 
+    if (attendanceCanvas) {
+        new Chart(attendanceCanvas, {
+            type: "bar",
 
-    options:{
+            data: {
+                labels: ["Present", "Absent"],
 
-        responsive:true
+                datasets: [{
+                    label: "Attendance",
+                    data: [
+                        {{ attendance_data.present }},
+                        {{ attendance_data.absent }}
+                    ],
 
+                    backgroundColor: [
+                        "#1D5B97",
+                        "#F85B06"
+                    ],
+
+                    borderRadius: 8,
+                    maxBarThickness: 75
+                }]
+            },
+
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            precision: 0
+                        }
+                    }
+                }
+            }
+        });
     }
 
 });
-
-</script>
-
-<script>
-
-
-const financeChart =
-document.getElementById('financeChart');
-
-
-new Chart(financeChart, {
-
-
-type: 'doughnut',
-
-
-data: {
-
-
-labels: [
-"Income",
-"Expenses"
-],
-
-
-datasets: [{
-
-    data: [
-
-        {{ finance_data.income }},
-
-        {{ finance_data.expenses }}
-
-    ],
-
-    backgroundColor: [
-
-        "#FDDC15",
-
-        "#F85B06"
-
-    ],
-
-    borderColor: [
-
-        "#FFFFFF",
-
-        "#FFFFFF"
-
-    ],
-
-    borderWidth: 2
-
-}]
-
-},
-
-
-options: {
-
-responsive:true
-
-}
-
-
-});
-
-
-</script>
-
-<script>
-
-
-const attendanceChart =
-document.getElementById("attendanceChart");
-
-
-new Chart(attendanceChart, {
-
-
-    type: "bar",
-
-
-    data: {
-
-
-        labels: [
-
-            "Present",
-            "Absent"
-
-        ],
-
-
-        datasets: [{
-
-            label: "Attendance",
-
-            data: [
-
-                {{ attendance_data.present }},
-
-                {{ attendance_data.absent }}
-
-            ]
-
-        }]
-
-    },
-
-
-    options: {
-
-        responsive:true
-
-    }
-
-
-});
-
 
 </script>
 
 {% endblock %}
-
-

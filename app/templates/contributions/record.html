@@ -1,0 +1,92 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}
+Record Contribution
+{% endblock %}
+
+{% block content %}
+
+<div class="contributions-page">
+
+    <div class="contributions-header">
+        <h1>Record Church Contribution</h1>
+        <p>Record an M-Pesa contribution received by Faith Alive Church.</p>
+    </div>
+
+    <div class="contribution-form-card">
+
+        <form method="POST">
+
+            <div class="form-group">
+                <label>Contributor's Name</label>
+                <input
+                    type="text"
+                    name="contributor_name"
+                    placeholder="Enter contributor's name"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Church Member (Optional)</label>
+
+                <select name="member_id">
+                    <option value="">Select Member</option>
+
+                    {% for member in members %}
+                    <option value="{{ member.id }}">
+                        {{ member.full_name }}
+                    </option>
+                    {% endfor %}
+
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Contribution Category</label>
+
+                <select name="category" required>
+                    <option value="">Select Category</option>
+                    <option value="Income">General Income</option>
+                    <option value="Tithe">Tithe</option>
+                    <option value="Offering">Offering</option>
+                    <option value="Thanksgiving">Thanksgiving</option>
+                    <option value="Building Fund">Building Fund</option>
+                    <option value="Missions">Missions</option>
+                    <option value="Special Donations">Special Donations</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Amount (KES)</label>
+                <input
+                    type="number"
+                    name="amount"
+                    min="1"
+                    step="0.01"
+                    placeholder="Enter amount"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label>M-Pesa Transaction Code</label>
+                <input
+                    type="text"
+                    name="transaction_code"
+                    placeholder="e.g. QWE1234567"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="save-contribution-btn">
+                Save Contribution
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}
